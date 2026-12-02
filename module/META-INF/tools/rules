@@ -1,0 +1,5 @@
+main WindowState isSecureLocked()Z false
+main WindowManagerService isSecureLocked(Lcom/android/server/wm/WindowState;)Z false
+base WindowManagerService preventTakingScreenshotToTargetWindow(I)Z false
+miui WindowState setSecureLocked(Z)V void
+miui DisplayContent hasSecureWindowOnScreen()Z false

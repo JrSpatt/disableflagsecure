@@ -1,0 +1,7 @@
+#!/system/bin/sh
+if [ "$#" -eq 1 ] && [ "$1" = version ]; then
+    echo "Android Asset Packaging Tool, v0.2"
+    exit 0
+fi
+echo "Unsupported aapt command: $1" >&2
+exit 1

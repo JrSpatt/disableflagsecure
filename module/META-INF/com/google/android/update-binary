@@ -1,0 +1,9 @@
+#!/sbin/sh
+umask 022
+OUTFD=$2
+ZIPFILE=$3
+UTIL=/data/adb/magisk/util_functions.sh
+[ -f "$UTIL" ] || { echo "Magisk 26+ gerekli."; exit 1; }
+. "$UTIL"
+[ "$MAGISK_VER_CODE" -ge 26000 ] || abort "Magisk 26+ gerekli."
+install_module
