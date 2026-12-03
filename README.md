@@ -1,56 +1,52 @@
 # DisableFlagSecure
 
-DisableFlagSecure, Android’de `FLAG_SECURE` kullanan pencerelerin ekran görüntüsünü kendi cihazında alabilmek için geliştirilmiş bir root modülüdür. Kurulum sırasında cihazın kendi `services.jar` dosyasından bir kopya hazırlar. Yeniden başlatıldığında bu kopyayı modül yöneticisi devreye alır. Değişiklik sistem genelinde geçerlidir.
+An Android root module that patches the device's `services.jar` to disable `FLAG_SECURE` restrictions.
 
-**[v4.1.2 kurulum ZIP’ini indir](https://raw.githubusercontent.com/JrSpatt/disableflagsecure/HEAD/downloads/DisableFlagSecure_v4.1.2.zip)** · [Modül kaynakları](module/) · [Lisans](LICENSE)
+## Features
 
-## Uyumluluk
+- Patches the installed framework during module installation.
+- Supports ARM and ARM64 devices.
+- Includes an optional MIUI/HyperOS patch selection during installation.
+- Verifies the patched DEX files and confirms that the required method was found before completing installation.
 
-| Bileşen | v4.1.2 |
+## Requirements
+
+- Android 12 (API 31) or later.
+- Magisk 26 or later.
+- A supported ARM or ARM64 device.
+- A ROM whose framework matches one of the patch rules included in the module.
+
+Compatibility can vary by device, Android version, and ROM.
+
+## Installation
+
+1. Download the module ZIP from the project's [Releases](../../releases) page.
+2. In Magisk, open **Modules** and select the downloaded ZIP.
+3. If the installer detects MIUI or HyperOS, follow the on-screen prompt to enable or skip the optional patch.
+4. Reboot the device after installation.
+
+To remove the module, uninstall it from Magisk and reboot.
+
+## Building the module ZIP
+
+The repository contains the module files under [`module/`](module/). From the repository root, create a ZIP containing the contents of that directory, preserving file paths and executable permissions.
+
+The prebuilt installation package is included under [`downloads/`](downloads/).
+
+## Troubleshooting
+
+- If installation reports that no supported method was found, the device's framework may not match the included rules.
+- If installation fails while an earlier version is active, disable the module and reboot before installing again.
+- If the behavior does not change after reboot, check that the module is enabled and review the installation output.
+
+## Project structure
+
+| Path | Description |
 | --- | --- |
-| Android | Kurucu Android 12 (API 31) ve üzerini kabul eder. Uyum, ROM’un framework yapısına da bağlıdır. |
-| İşlemci | ARM64 ve 32 bit ARM |
-| Modül yöneticisi | Paketteki yükleyici Magisk 26 ve üzerini denetler. |
-| Sürüm | `v4.1.2` · `versionCode 43` |
+| [`module/`](module/) | Module metadata, installer, patch rules, and bundled tools |
+| [`module/META-INF/src/`](module/META-INF/src/) | Source code for the JAR packaging utility |
+| [`downloads/`](downloads/) | Prebuilt installation ZIP |
 
-## Kurulum
+## License
 
-1. Yukarıdaki bağlantıdan **DisableFlagSecure_v4.1.2.zip** dosyasını indir. GitHub’daki **Code → Download ZIP** seçeneği tüm kaynak deposunu indirir.
-2. Önceki sürüm etkinse modülü devre dışı bırakıp cihazı yeniden başlat.
-3. Magisk’te **Modüller** bölümünden indirdiğin ZIP’i seç. MIUI veya HyperOS algılanırsa kurucu, isteğe bağlı ek yama için altı saniye bekler. Ses açma tuşu ek yamayı etkinleştirir. Ses kısma tuşu veya sürenin dolması kurulumu varsayılan ayarla sürdürür.
-4. Kurulum tamamlanınca cihazı yeniden başlat. Sonucu kendi test uygulamanda ekran görüntüsü alarak kontrol edebilirsin.
-
-Kaldırmak için modül yöneticisinden **DisableFlagSecure** modülünü kaldırıp cihazı yeniden başlat.
-
-## Test durumu
-
-Önceki bir `sweet` cihaz testinde kurucu bir kural eşleşmesi bildirdi. KernelSU ve meta-overlayfs kullanılan denemede yeniden başlatma sonrasında sistem özgün framework dosyasını kullanıyordu ve ekran görüntüsü kısıtlaması devam ediyordu. Bu gözlem tek bir kuruluma aittir. v4.1.2 için aynı cihazda yeni bir uçtan uca test kaydı yoktur.
-
-## Depo içeriği
-
-| Yol | İçerik |
-| --- | --- |
-| [module/](module/) | Yayımlanan modülün açılmış içeriği, kurulum betikleri ve araçlar |
-| [module/META-INF/src/](module/META-INF/src/) | JAR paketleme aracının Go kaynak kodu ve Go lisansı |
-| [downloads/](downloads/) | Magisk’e verilecek orijinal sürüm ZIP’i |
-| [deploy.cmd](deploy.cmd) | Windows üzerinden kaynakları GitHub’a gönderir |
-
-Kurulum ZIP’inin SHA-256 özeti:
-
-```text
-84d5237d15e3b94dc80bd5b311f20006df3c2dc713adffae5baf24cef01362e8
-```
-
-## GitHub’a yükleme
-
-Git for Windows kurulu bir bilgisayarda proje paketini klasöre çıkart. Proje klasöründe CMD açıp çalıştır:
-
-```bat
-deploy.cmd
-```
-
-Betik `JrSpatt/disableflagsecure` deposunu geçici bir klasöre klonlar, proje dosyalarını karşılaştırır ve değişiklik varsa varsayılan dala gönderir. İlk commit için Git kullanıcı adı ve e-posta adresi tanımlı olmalıdır. GitHub kimlik doğrulamasını Git yönetir. Dal koruması veya eşzamanlı bir commit gönderimi engellerse Git’in hata mesajı görünür.
-
-## Lisans ve katkılar
-
-Spatt’ın bu projeye ait özgün kodu ve yayın betikleri **GPL-3.0-only** ile lisanslanmıştır. Paket ayrıca Apktool ve Go bileşenleri içerir. [GPLv3 metni](LICENSE) · [Üçüncü taraf bildirimleri](licenses/README.md)
+Project code is distributed under [GPL-3.0-only](LICENSE). Third-party components retain their respective licenses. See [`licenses/`](licenses/) for available notices.
